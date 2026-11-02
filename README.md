@@ -1,5 +1,7 @@
 # EU AI Act Q&A: retrieval-augmented generation, measured honestly
 
+[![tests](https://github.com/rsavinash25-maker/eu-ai-act-rag/actions/workflows/tests.yml/badge.svg)](https://github.com/rsavinash25-maker/eu-ai-act-rag/actions/workflows/tests.yml)
+
 A local question-answering system over the EU AI Act, as amended in 2026, that answers with
 article-level citations, plus an evaluation harness that measures where it succeeds and fails.
 Everything runs on a laptop for free: a local LLM through Ollama, Chroma for vector search,
@@ -194,3 +196,23 @@ python spot_check.py                   # review the judge's verdicts by hand
 | `results/` | Experiment report, per-question results, spot-check, Article 99 diagnosis |
 
 Source documents are from EUR-Lex, reused under the European Commission's reuse policy.
+
+
+## Tests
+
+```
+pip install -r requirements-dev.txt
+pytest
+```
+
+37 tests run in under a second, with no GPU, model download or Ollama server, because Chroma,
+the embedding model, the reranker and the LLM are replaced with small in-memory fakes:
+
+- **Unit tests:** BM25 stemming, tokenising and scoring; sentence-aware chunk packing and overlap;
+  cross-encoder reranking order; evaluation helpers (evidence matching, refusal detection).
+- **Integration tests:** the full retrieve → build context → generate path for every retrieval
+  route (dense, keyword, hybrid fusion, rerank), including the exact request sent to Ollama.
+- **Regression tests:** the committed results must cover all 30 questions, the main configuration
+  must stay at 73% correct or better, and structure-aware chunking must keep beating fixed chunks.
+
+GitHub Actions runs the suite on every push and pull request (Python 3.10 and 3.12).

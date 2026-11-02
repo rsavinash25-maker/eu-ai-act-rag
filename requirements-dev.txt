@@ -1,0 +1,5 @@
+# Lightweight dependencies for the test suite. The tests replace Chroma, the embedding model,
+# the reranker and Ollama with fakes, so none of the heavy packages are needed on CI.
+pytest>=8.0
+requests>=2.31
+tiktoken>=0.7
