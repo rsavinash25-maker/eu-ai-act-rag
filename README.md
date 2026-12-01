@@ -2,6 +2,9 @@
 
 [![tests](https://github.com/rsavinash25-maker/eu-ai-act-rag/actions/workflows/tests.yml/badge.svg)](https://github.com/rsavinash25-maker/eu-ai-act-rag/actions/workflows/tests.yml)
 
+## Video walkthrough (3 min)
+https://github.com/user-attachments/assets/2c86a984-9a8e-4109-bb26-5ef293d9306a
+
 A local question-answering system over the EU AI Act, as amended in 2026, that answers with
 article-level citations, plus an evaluation harness that measures where it succeeds and fails.
 Everything runs on a laptop for free: a local LLM through Ollama, Chroma for vector search,
